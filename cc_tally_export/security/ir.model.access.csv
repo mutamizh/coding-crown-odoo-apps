@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_cc_tally_export_wizard_user,cc.tally.export.wizard user,model_cc_tally_export_wizard,account.group_account_user,1,1,1,1
+access_cc_tally_export_wizard_manager,cc.tally.export.wizard manager,model_cc_tally_export_wizard,account.group_account_manager,1,1,1,1
