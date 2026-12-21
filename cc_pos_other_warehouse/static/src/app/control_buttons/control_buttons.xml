@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Coding Crown
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<templates id="template" xml:space="preserve">
+    <t t-name="cc_pos_other_warehouse.ControlButtons" t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//t[@t-if='props.showRemainingButtons']/div/button[hasclass('o_pricelist_button')]" position="before">
+            <button t-if="ccShowOtherWarehouseButton()"
+                    class="cc_other_warehouse_button"
+                    t-att-class="buttonClass"
+                    t-on-click="() => this.ccClickOtherWarehouse()">
+                <i class="fa fa-truck me-1" role="img" aria-label="Warehouse" title="Warehouse"/>
+                <t t-if="currentOrder.get_selected_orderline().cc_source_warehouse_id"
+                   t-esc="currentOrder.get_selected_orderline().cc_source_warehouse_id.name"/>
+                <t t-else="">Other Warehouse</t>
+            </button>
+        </xpath>
+    </t>
+</templates>
