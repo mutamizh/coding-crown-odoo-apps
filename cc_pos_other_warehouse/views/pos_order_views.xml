@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Coding Crown
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="view_pos_pos_form" model="ir.ui.view">
+        <field name="name">pos.order.form.inherit.cc_pos_other_warehouse</field>
+        <field name="model">pos.order</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_pos_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='lines']/list/field[@name='qty']" position="after">
+                <field name="cc_source_warehouse_id" optional="show" groups="stock.group_stock_multi_warehouses"/>
+            </xpath>
+            <xpath expr="//field[@name='lines']/form//field[@name='qty']" position="after">
+                <field name="cc_source_warehouse_id" invisible="not cc_source_warehouse_id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

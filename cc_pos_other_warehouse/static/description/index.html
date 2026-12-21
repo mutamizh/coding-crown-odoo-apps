@@ -1,0 +1,110 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan" style="color:#0a2342;">POS: Sell Stock from Another Warehouse</h2>
+            <h3 class="oe_slogan">See the stock of your other warehouses from the till and sell from them</h3>
+            <p class="oe_mt32" style="font-size:16px;">
+                A customer wants an item the shop has run out of, but your central warehouse has plenty.
+                With this module the cashier checks the stock of every warehouse you allow, picks the one
+                that has the item, and completes the sale. Odoo then delivers that order line from the
+                chosen warehouse, so stock goes down where the goods really leave from.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#0a2342;">Features</h2>
+        <div class="oe_span6">
+            <ul style="font-size:15px; line-height:1.8;">
+                <li>Choose, per Point of Sale, which warehouses of the same company the cashier can sell from.</li>
+                <li>An <b>Other Warehouse</b> action in the POS shows on-hand and available quantities of the selected product in each warehouse.</li>
+                <li>The order line shows where it ships from, on screen and on the receipt.</li>
+                <li>Lines from different warehouses are never merged.</li>
+            </ul>
+        </div>
+        <div class="oe_span6">
+            <ul style="font-size:15px; line-height:1.8;">
+                <li>One transfer per warehouse, using that warehouse's own Point of Sale operation type.</li>
+                <li>Works with real-time stock updates and with updates at session closing.</li>
+                <li>Refunds return the goods to the warehouse they were delivered from.</li>
+                <li>"Ship Later" orders are procured from the chosen warehouse.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#0a2342;">Configuration</h2>
+        <div class="oe_span12">
+            <ol style="font-size:15px; line-height:1.8;">
+                <li>Enable <b>Inventory &gt; Configuration &gt; Settings &gt; Storage Locations</b>, then create the extra warehouses.</li>
+                <li>Go to <b>Point of Sale &gt; Configuration &gt; Settings</b>, select the shop, and in the <b>Inventory</b> section fill in <b>Sell from Other Warehouses</b>.</li>
+                <li>Save. Warehouses of other companies are refused.</li>
+            </ol>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="screenshot_settings.png" alt="Sell from Other Warehouses setting" style="max-width:100%;"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#0a2342;">How it works</h2>
+        <div class="oe_span12">
+            <p style="font-size:15px;">
+                <b>1.</b> In the POS, add the product, open the actions menu (<b>&#8942;</b>) and click
+                <b>Other Warehouse</b>. The dialog lists the shop warehouse first, then the other warehouses,
+                with their stock.
+            </p>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="screenshot_pos_warehouse_selector.png" alt="Warehouse selector in the POS" style="max-width:100%;"/>
+            </div>
+            <p class="oe_mt32" style="font-size:15px;">
+                <b>2.</b> Pick a warehouse. The order line now says where it ships from. Pick the shop
+                warehouse again to undo.
+            </p>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="screenshot_pos_order_line.png" alt="Order line delivered from another warehouse" style="max-width:100%;"/>
+            </div>
+            <p class="oe_mt32" style="font-size:15px;">
+                <b>3.</b> Take the payment. Odoo creates one transfer for the shop warehouse and one for each
+                other warehouse used in the order. The order form shows the <b>Source Warehouse</b> of each line.
+            </p>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="screenshot_transfers.png" alt="One transfer per warehouse" style="max-width:100%;"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#0a2342;">Good to know</h2>
+        <div class="oe_span12">
+            <ul style="font-size:15px; line-height:1.8;">
+                <li>Depends only on <b>Point of Sale</b>. No new access rights: cashiers use the stock they can already read.</li>
+                <li>Only storable products show the <b>Other Warehouse</b> action.</li>
+                <li>Like the standard POS, the sale is not blocked when the chosen warehouse has no free stock.</li>
+                <li>A refund of goods not delivered yet follows the standard flow: Odoo cancels or reduces the pending delivery.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12" style="text-align:center;">
+            <h2 class="oe_slogan" style="color:#0a2342;">Support</h2>
+            <p style="font-size:16px;">
+                Made by <a href="https://www.codingcrown.com" target="_blank">Coding Crown</a>.
+                Questions, bugs or a feature you need? Write to
+                <a href="mailto:muthu@codingcrown.com">muthu@codingcrown.com</a>.
+            </p>
+            <p style="font-size:14px;">Free and open source, licensed LGPL-3.</p>
+        </div>
+    </div>
+</section>
