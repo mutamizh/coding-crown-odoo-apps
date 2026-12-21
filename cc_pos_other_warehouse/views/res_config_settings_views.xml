@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2026 Coding Crown
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.cc_pos_other_warehouse</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='pos_inventory_section']/setting[@id='ship_later']" position="before">
+                <setting id="cc_other_warehouses" string="Sell from Other Warehouses"
+                         help="Let cashiers see the stock of other warehouses and sell from them. The delivery of such a line leaves the chosen warehouse.">
+                    <field name="pos_cc_other_warehouse_ids" widget="many2many_tags"
+                           domain="[('company_id', '=', company_id)]"
+                           options="{'no_create': True}"
+                           placeholder="No other warehouse"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
