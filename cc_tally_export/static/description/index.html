@@ -1,0 +1,126 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12">
+            <h2 class="oe_slogan" style="color:#0a2342;">Tally Export (TallyPrime XML)</h2>
+            <h3 class="oe_slogan">Send your Odoo books to TallyPrime: ledgers, parties and vouchers in two XML files</h3>
+            <p class="oe_mt32" style="font-size:16px;">
+                Your team invoices in Odoo, but your accountant or auditor works in TallyPrime.
+                Pick a company and a date range, click <b>Export</b>, and import the two files into
+                TallyPrime: first the masters (groups, ledgers and parties), then the transactions
+                (posted journal entries as Sales, Purchase, Receipt, Payment, Contra, Journal,
+                Credit Note and Debit Note vouchers).
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#0a2342;">Features</h2>
+        <div class="oe_span6">
+            <ul style="font-size:15px; line-height:1.8;">
+                <li>Chart of accounts as Tally ledgers, each under the right Tally group (Sundry Debtors, Duties &amp; Taxes, Sales Accounts, Bank Accounts, ...).</li>
+                <li>Odoo account groups as Tally sub-groups (optional).</li>
+                <li>One party ledger per customer or vendor, with address, state, email, phone and GSTIN.</li>
+                <li>Opening balance of every ledger on the start date. Results of earlier fiscal years go to the unaffected earnings ledger.</li>
+                <li>Tax accounts as <i>Duties &amp; Taxes</i> ledgers. GST accounts get their duty head (Central, State, Integrated, Cess) and rate.</li>
+            </ul>
+        </div>
+        <div class="oe_span6">
+            <ul style="font-size:15px; line-height:1.8;">
+                <li>Posted entries only, with every journal item. Debits equal credits in every voucher.</li>
+                <li>Voucher type from the entry: invoices are Sales, bills are Purchase, money in is Receipt, money out is Payment, bank to cash is Contra.</li>
+                <li>Bill-wise details: invoices open a bill, payments and credit notes settle the invoice they are matched with.</li>
+                <li>Filter by journal. Branches of the company are included.</li>
+                <li>Override the Tally group of any account from the account form.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#0a2342;">How it works</h2>
+        <div class="oe_span12">
+            <p style="font-size:15px;">
+                <b>1.</b> Go to <b>Invoicing (or Accounting) &gt; Reporting &gt; Export to TallyPrime</b>.
+                Choose the company, the period and the options. Type the TallyPrime company name if
+                more than one company is open in TallyPrime.
+            </p>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="screenshot_wizard.png" alt="Export to TallyPrime wizard" style="max-width:100%;"/>
+            </div>
+            <p class="oe_mt32" style="font-size:15px;">
+                <b>2.</b> Click <b>Export</b>. Download the masters file and the transactions file. The summary
+                shows how many ledgers and vouchers were written and the total of debits and credits,
+                so you can check it against Tally after the import.
+            </p>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="screenshot_result.png" alt="Files ready to download, with a summary" style="max-width:100%;"/>
+            </div>
+            <p class="oe_mt32" style="font-size:15px;">
+                <b>3.</b> In TallyPrime, open the company, then <b>Import &gt; Masters</b> with the masters file,
+                and <b>Import &gt; Transactions</b> with the transactions file. Each voucher keeps the
+                Odoo entry number, the party, the reference and the bill allocations.
+            </p>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="screenshot_xml.png" alt="A Sales voucher with GST ledgers in the transactions file" style="max-width:100%;"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#0a2342;">Configuration</h2>
+        <div class="oe_span12">
+            <p style="font-size:15px;">
+                Nothing to set up. Each account goes to a Tally group picked from its type. To change it,
+                open the account (<b>Configuration &gt; Accounting &gt; Chart of Accounts</b>) and set <b>Tally Group</b>.
+            </p>
+            <div class="oe_demo oe_picture oe_screenshot">
+                <img src="screenshot_tally_group.png" alt="Tally Group field on the account form" style="max-width:100%;"/>
+            </div>
+            <p class="oe_mt32" style="font-size:15px;">In TallyPrime, before the first import:</p>
+            <ul style="font-size:15px; line-height:1.8;">
+                <li>Set the company's <b>Books beginning from</b> date on or before the export start date.</li>
+                <li>To keep Odoo's numbers, set the numbering of the voucher types you import to
+                    <b>Manual</b> or <b>Automatic (Manual Override)</b>.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color:#0a2342;">Good to know</h2>
+        <div class="oe_span12">
+            <ul style="font-size:15px; line-height:1.8;">
+                <li>Depends only on <b>Invoicing</b> (<code>account</code>). Works in Community and Enterprise.
+                    The menu is for accounting administrators and users with full accounting features.</li>
+                <li>Amounts are in the company currency. Foreign currency amounts and exchange rates are not exported.</li>
+                <li>Vouchers are accounting vouchers: no stock items, quantities or HSN codes. GST amounts reach the
+                    right GST ledgers, but Tally's GST returns are not filled from these vouchers.</li>
+                <li>Party opening balances are one amount, without the list of open bills.</li>
+                <li>Importing the same period twice creates the vouchers twice. Import each period once.</li>
+                <li>The files follow TallyPrime's XML import format (<code>ENVELOPE</code> / <code>TALLYMESSAGE</code>).
+                    The module's tests check the XML, not an import into TallyPrime, so try the first import
+                    into a copy of your Tally company.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container oe_dark">
+    <div class="oe_row oe_spaced">
+        <div class="oe_span12" style="text-align:center;">
+            <h2 class="oe_slogan" style="color:#0a2342;">Support</h2>
+            <p style="font-size:16px;">
+                Made by <a href="https://www.codingcrown.com" target="_blank">Coding Crown</a>.
+                Questions, bugs or a feature you need? Write to
+                <a href="mailto:muthu@codingcrown.com">muthu@codingcrown.com</a>.
+            </p>
+            <p style="font-size:14px;">Free and open source, licensed LGPL-3.</p>
+        </div>
+    </div>
+</section>
