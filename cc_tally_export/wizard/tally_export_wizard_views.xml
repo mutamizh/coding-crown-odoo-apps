@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cc_tally_export_wizard_form" model="ir.ui.view">
+        <field name="name">cc.tally.export.wizard.form</field>
+        <field name="model">cc.tally.export.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Export to TallyPrime">
+                <field name="state" invisible="1"/>
+                <group invisible="state != 'draft'">
+                    <group string="What to export">
+                        <field name="company_id" options="{'no_create': True}"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="journal_ids" widget="many2many_tags" options="{'no_create': True}" placeholder="All journals"/>
+                        <field name="tally_company_name" placeholder="Company loaded in TallyPrime"/>
+                    </group>
+                    <group string="Options">
+                        <field name="include_opening_balances"/>
+                        <field name="use_account_groups"/>
+                        <field name="code_in_ledger_name"/>
+                        <field name="bill_wise"/>
+                        <field name="all_partners"/>
+                    </group>
+                </group>
+                <div invisible="state != 'draft'" class="text-muted">
+                    Posted journal entries only. Ledgers and groups go to a masters file,
+                    entries to a transactions file.
+                </div>
+                <div invisible="state != 'done'">
+                    <group>
+                        <field name="masters_filename" invisible="1"/>
+                        <field name="vouchers_filename" invisible="1"/>
+                        <field name="masters_file" filename="masters_filename"/>
+                        <field name="vouchers_file" filename="vouchers_filename"/>
+                        <field name="summary" nolabel="1" colspan="2"/>
+                    </group>
+                    <div class="alert alert-info" role="status">
+                        In TallyPrime, open the target company, then import the masters file first
+                        (Import &gt; Masters) and the transactions file second (Import &gt; Transactions).
+                    </div>
+                </div>
+                <footer>
+                    <button name="action_export" string="Export" type="object" class="btn-primary" invisible="state != 'draft'" data-hotkey="q"/>
+                    <button string="Close" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cc_tally_export_wizard" model="ir.actions.act_window">
+        <field name="name">Export to TallyPrime</field>
+        <field name="res_model">cc.tally.export.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_cc_tally_export"
+              name="Export to TallyPrime"
+              parent="account.menu_finance_reports"
+              action="action_cc_tally_export_wizard"
+              groups="account.group_account_user,account.group_account_manager"
+              sequence="90"/>
+</odoo>
