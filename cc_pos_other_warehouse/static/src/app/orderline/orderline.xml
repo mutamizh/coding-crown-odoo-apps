@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Coding Crown
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0). -->
+<templates id="template" xml:space="preserve">
+    <t t-name="cc_pos_other_warehouse.Orderline" t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+        <xpath expr="//ul[hasclass('info-list')]/li[hasclass('price-per-unit')]" position="before">
+            <li t-if="line.cc_source_warehouse_id" class="cc-source-warehouse text-info">
+                <i class="fa fa-truck me-1" role="img" aria-label="Source warehouse" title="Source warehouse"/>
+                From <t t-esc="line.cc_source_warehouse_id.name"/>
+            </li>
+        </xpath>
+    </t>
+</templates>
