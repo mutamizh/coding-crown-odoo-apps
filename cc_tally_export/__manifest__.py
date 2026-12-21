@@ -2,7 +2,7 @@
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
 {
     'name': 'Tally Export (TallyPrime XML)',
-    'version': '18.0.1.0.0',
+    'version': '18.0.1.0.1',
     'summary': 'Export ledgers, groups, parties and posted journal entries '
                'to XML files that TallyPrime imports.',
     'category': 'Accounting/Accounting',

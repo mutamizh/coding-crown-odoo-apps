@@ -2,7 +2,7 @@
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
 {
     'name': 'POS: Sell Stock from Another Warehouse',
-    'version': '18.0.1.0.0',
+    'version': '18.0.1.0.1',
     'summary': 'See stock in other warehouses from the Point of Sale and sell it '
                'from there: the delivery leaves the chosen warehouse.',
     'category': 'Sales/Point of Sale',
